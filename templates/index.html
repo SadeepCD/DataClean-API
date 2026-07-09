@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DataClean Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="main-wrapper">
+
+        <div class="card">
+
+            <div class="badge">CSV Cleaning Tool</div>
+
+            <h1>DataClean Web App</h1>
+
+            <p class="description">
+                Upload your CSV dataset and automatically clean missing values,
+                duplicate rows, and messy column names in seconds.
+            </p>
+
+            <div class="features">
+                <span>Remove Duplicates</span>
+                <span>Fix Missing Values</span>
+                <span>Clean Columns</span>
+            </div>
+
+            <form action="/clean" method="POST" enctype="multipart/form-data" class="upload-form">
+                <input type="file" name="csv_file" accept=".csv" required>
+
+                <button type="submit">
+                    Clean Dataset
+                </button>
+            </form>
+
+            <p class="small-text">Only CSV files are supported</p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

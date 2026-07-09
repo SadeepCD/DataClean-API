@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cleaned Dataset Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="result-container">
+        <h1>Dataset Cleaned Successfully</h1>
+
+        <div class="summary-box">
+            <p><strong>Original Rows:</strong> {{ original_rows }}</p>
+            <p><strong>Original Columns:</strong> {{ original_columns }}</p>
+            <p><strong>Cleaned Rows:</strong> {{ cleaned_rows }}</p>
+            <p><strong>Cleaned Columns:</strong> {{ cleaned_columns }}</p>
+            <p><strong>Missing Values Before:</strong> {{ missing_before }}</p>
+            <p><strong>Missing Values After:</strong> {{ missing_after }}</p>
+            <p><strong>Duplicate Rows Before:</strong> {{ duplicates_before }}</p>
+            <p><strong>Duplicate Rows After:</strong> {{ duplicates_after }}</p>
+        </div>
+
+        <h2>Cleaned Dataset Preview</h2>
+
+        <div class="table-box">
+            {{ table | safe }}
+        </div>
+
+        <br>
+
+        <a href="/" class="back-btn">Clean Another Dataset</a>
+    </div>
+
+</body>
+</html>
