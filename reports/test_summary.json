@@ -1,0 +1,58 @@
+{
+    "original_file_name": "test.csv",
+    "original_rows": 6,
+    "original_columns": 5,
+    "original_column_names": [
+        "Student Name",
+        " Age ",
+        "Salary",
+        "City",
+        "Email"
+    ],
+    "cleaned_column_names": [
+        "student_name",
+        "age",
+        "salary",
+        "city",
+        "email"
+    ],
+    "missing_value_count_before_cleaning": 4,
+    "duplicate_row_count_found": 1,
+    "duplicate_rows_removed": 1,
+    "rows_after_duplicate_removal": 5,
+    "numeric_columns": [
+        "age",
+        "salary"
+    ],
+    "text_columns": [
+        "student_name",
+        "city",
+        "email"
+    ],
+    "text_missing_values_before": 2,
+    "text_missing_values_filled": 2,
+    "text_missing_values_after": 0,
+    "invalid_numeric_values_before": 2,
+    "invalid_numeric_values_fixed": 2,
+    "numeric_missing_values_before": 4,
+    "numeric_missing_values_filled": 4,
+    "numeric_missing_values_after": 0,
+    "numeric_fill_values_used": {
+        "age": 26.0,
+        "salary": 51666.666666666664
+    },
+    "data_types_before_cleaning": {
+        "Student Name": "str",
+        " Age ": "float64",
+        "Salary": "float64",
+        "City": "str",
+        "Email": "str"
+    },
+    "data_types_after_cleaning": {
+        "student_name": "str",
+        "age": "float64",
+        "salary": "float64",
+        "city": "str",
+        "email": "str"
+    }
+}
