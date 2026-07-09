@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 import os
 import pandas as pd
 import numpy as np
@@ -187,11 +187,48 @@ def upload_file():
         json.dump(summary, report_file, indent=4)
 
     return jsonify({
-        "message": "CSV uploaded and cleaned successfully",
-        "summary": summary,
-        "cleaned_file_saved_path": cleaned_path,
-        "report_saved_path": report_path
+        "message": "File cleaned successfully.",
+        "cleaning_summary": {
+            "original_file": filename,
+            "original_rows": original_rows,
+            "rows_after_cleaning": int(df.shape[0]),
+            "duplicates_removed": duplicate_rows_removed,
+            "text_missing_values_fixed": text_missing_values_filled,
+            "numeric_missing_values_fixed": numeric_missing_values_filled,
+            "invalid_numeric_values_fixed": invalid_numeric_values_before
+        },
+        "cleaned_file_name": cleaned_filename,
+        "cleaned_file_download_link": f"http://127.0.0.1:5000/download/cleaned/{cleaned_filename}",
+        "report_file_name": report_filename,
+        "report_download_link": f"http://127.0.0.1:5000/download/report/{report_filename}",
+        "full_summary": summary
     }), 200
+
+
+@app.route("/download/cleaned/<filename>", methods=["GET"])
+def download_cleaned_file(filename):
+    filename = secure_filename(filename)
+    file_path = os.path.join(app.config["CLEANED_FOLDER"], filename)
+
+    if not os.path.exists(file_path):
+        return jsonify({
+            "error": "Cleaned file not found"
+        }), 404
+
+    return send_file(file_path, as_attachment=True)
+
+
+@app.route("/download/report/<filename>", methods=["GET"])
+def download_report_file(filename):
+    filename = secure_filename(filename)
+    file_path = os.path.join(app.config["REPORT_FOLDER"], filename)
+
+    if not os.path.exists(file_path):
+        return jsonify({
+            "error": "Report file not found"
+        }), 404
+
+    return send_file(file_path, as_attachment=True)
 
 
 if __name__ == "__main__":
